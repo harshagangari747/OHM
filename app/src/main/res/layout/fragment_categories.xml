@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#ffffff"
+    >
+
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="HAREK MALLL"
+        android:gravity="center"
+        android:paddingVertical="16dp"
+        />
+
+    <EditText
+        android:id="@+id/input_product_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Try enter 'Smart Phones'"
+        android:layout_marginHorizontal="24dp"
+        />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_marginTop="16dp"
+        android:id="@+id/rv_categories"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+          />
+
+</LinearLayout>

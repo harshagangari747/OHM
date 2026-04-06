@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/fragment_login"
+    >
+
+    <!--    Login Fragment-->
+    <fragment
+        android:id="@+id/fragment_login"
+        android:name="com.example.onlineharekmal.view.LoginFragment"
+        android:label="fragment_login"
+        tools:layout="@layout/fragment_login"
+        >
+
+        <action
+            app:destination="@id/registration_fragment"
+            android:id="@+id/action_frag_login_to_frag_registration"
+            />
+
+        <action
+            app:destination="@id/fragment_category"
+            android:id="@+id/action_frag_login_to_frag_categories"
+            />
+
+    </fragment>
+
+    <!--    Registration Fragment-->
+    <fragment
+        android:id="@+id/registration_fragment"
+        android:name="com.example.onlineharekmal.view.RegisterFragment"
+        android:label="fragment_registration"
+        tools:layout="@layout/fragment_registration"
+        >
+
+        <action
+            app:destination="@id/fragment_login"
+            android:id="@+id/action_frag_registration_to_frag_login"
+            />
+
+    </fragment>
+
+    <!--    Category Fragment-->
+    <fragment
+        android:id="@+id/fragment_category"
+        android:name="com.example.onlineharekmal.view.CategoriesFragment"
+        android:label="fragment_category"
+        tools:layout="@layout/fragment_categories">
+
+        <action
+            android:id="@+id/action_frag_category_to_frag_sub_category_products"
+            app:destination="@id/fragment_sub_category_products" >
+            <argument
+                android:name="category_id"
+                app:argType="integer"
+                android:defaultValue="1"
+                />
+        </action>
+    </fragment>
+
+    <!--    Sub category Fragment-->
+    <fragment
+        android:id="@+id/fragment_sub_category_products"
+        android:name="com.example.onlineharekmal.view.SubCategoriesFragment"
+        android:label="fragment_subcategory_products"
+        tools:layout="@layout/fragment_categories">
+
+        <action
+            android:id="@+id/action_fragment_sub_category_products_to_fragment_product_details"
+            app:destination="@id/fragment_product_details" />
+
+        <argument
+            android:name="category_id"
+            app:argType="integer"
+            />
+    </fragment>
+
+    <!--    Product details Fragment-->
+    <fragment
+        android:id="@+id/fragment_product_details"
+        android:name="com.example.onlineharekmal.view.CategoriesFragment"
+        android:label="fragment_product_details"
+        tools:layout="@layout/fragment_categories">
+
+    </fragment>
+
+</navigation>
